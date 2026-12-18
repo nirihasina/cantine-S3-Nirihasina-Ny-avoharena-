@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A |RAZAFIMAMPIANDRA Nirihasina Erico| ETU004829 | Nirihasina |
+| Étudiant B |RASOLONJATOVO Ny avoharena Tiantsoa| ETU004873 | suns-007 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/nirihasina/cantine-S3-Nirihasina-Ny-avoharena-.git
 
 ---
 
@@ -81,6 +81,14 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Nos décisions
 
 (Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+
+Les règles sont contrôlées dans la route POST /reserver de public/index.php, dans l'ordre R1, R2, R3, R4. Le premier refus affiche son message seul et rien n'est enregistré.
+R1 (nom, couverts, menu) : le nom est compté avec preg_match_all('/./us') pour bien compter les lettres accentuées. Les couverts sont vérifiés avec ctype_digit : « abc » et « 12,5 » sont refusés. Le menu est cherché dans la table menus.
+La date du jour vient du champ date_jour du formulaire, jamais de l'horloge du serveur.
+Toutes les requêtes SQL sont préparées (prepare et execute).
+Pour l'instant, la réservation est enregistrée avec montant = 0 et statut = 'confirmee' (le prix arrive au niveau 2).
+Difficulté : le git push a d'abord échoué avec l'erreur gnutls_handshake() failed. Cause probable : un proxy ou le réseau. Solution : vérifier la configuration proxy de Git et la connexion (à compléter avec ce qui a marché).
+
 
 ---
 
