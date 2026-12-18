@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -73,7 +74,9 @@ Flight::route('POST /reserver', function () {
     }
 
     // R3, R4 : à ajouter ici, avant l'enregistrement
-
+    if ($message === null) {
+    $message = Disponibilite::verifier($pdo, $date_jour, $date_debut, $date_fin, (int) $couverts);
+    }
     // Enregistrement (montant = 0 pour l'instant) si aucun refus
     if ($message === null) {
         $req = $pdo->prepare(
