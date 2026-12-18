@@ -57,7 +57,22 @@ Flight::route('POST /reserver', function () {
         }
     }
 
-    // R2, R3, R4 : à ajouter ici, avant l'enregistrement
+       // R2 : dates correctes (seulement si R1 est passée)
+    if ($message === null) {
+        $debut = DateTime::createFromFormat('!Y-m-d', $date_debut);
+        $fin   = DateTime::createFromFormat('!Y-m-d', $date_fin);
+
+        if ($debut === false || $debut->format('Y-m-d') !== $date_debut
+            || $fin === false || $fin->format('Y-m-d') !== $date_fin) {
+            $message = "R2 : Les dates doivent être au format AAAA-MM-JJ et exister.";
+        } elseif ($fin < $debut) {
+            $message = "R2 : La date de fin ne peut pas être avant la date de début.";
+        } elseif ((int) $debut->diff($fin)->days + 1 > 5) {
+            $message = "R2 : La réservation dure au plus 5 jours.";
+        }
+    }
+
+    // R3, R4 : à ajouter ici, avant l'enregistrement
 
     // Enregistrement (montant = 0 pour l'instant) si aucun refus
     if ($message === null) {
