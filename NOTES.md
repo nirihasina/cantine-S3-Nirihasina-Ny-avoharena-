@@ -96,9 +96,9 @@ Difficulté : le git push a d'abord échoué avec l'erreur gnutls_handshake() fa
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur (champ « nombre », champ « date ») se contournent facilement : on peut modifier la page avec les outils du navigateur, désactiver JavaScript ou envoyer la requête avec `curl` sans passer par la page. Ils ne sont qu'une aide pour l'utilisateur. Seul le code PHP, côté serveur, est fiable. Ici les champs sont aussi volontairement en texte libre, pour pouvoir essayer « abc » ou « 10/04/2026 ».
+2. La règle est appliquée dans `Disponibilite::couvertsReserves()` (fichier `src/Disponibilite.php`), dans la requête SQL : `WHERE statut = 'confirmee'`. Si on l'oubliait, Mme Hanta verrait des refus « R4 » pour des jours qui ont en réalité de la place : le 2026-03-10, la réservation annulée de 50 couverts serait comptée (80 + 50 + 40 = 170) et le cas N1-22 serait refusé à tort.
+3. Un ordre fixe rend le résultat prévisible (même saisie, même message) et il est nécessaire : R3 et R4 calculent avec des dates et un nombre de couverts qui doivent d'abord avoir été validés par R1 et R2. Exemple : couverts « abc » et date de fin avant la date de début violent R1 et R2 en même temps ; c'est **R1** qui s'affiche (cas `extra-deux-erreurs` du script de test).
 
 ### Niveau 2
 
