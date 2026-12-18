@@ -11,7 +11,7 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée  |
 |---|---|---|---|---|
 | 2026-12-18 | T3 | ce95e23 |delai et disponibilite afficher | ok|
-| 2026-12-18 | T4 : jeux d'essai du niveau 1 (`bin/tester-niveau1.php`, `tests/cas-niveau1.php`) et réponses aux questions de `NOTES.md` | | N1-01 à N1-24 + 3 cas de limites : 27/27 réussis, y compris sur le code de T1 et T2 de A | À compléter : relecture par Nirihasina |
+| 2026-12-18 | T4 : jeux d'essai du niveau 1 (`bin/tester-niveau1.php`, `tests/cas-niveau1.php`) et réponses aux questions de `NOTES.md` | 21679be| N1-01 à N1-24 + 3 cas de limites : 27/27 réussis, y compris sur le code de T1 et T2 de A | À compléter : relecture par Nirihasina |
 
  
 ## Difficultés rencontrées
